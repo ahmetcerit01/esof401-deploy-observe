@@ -2,12 +2,15 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 fs.mkdirSync('evidence',{recursive:true});
 const browser=await chromium.launch({headless:true});
-const context=await browser.newContext({viewport:{width:1600,height:1200},deviceScaleFactor:1});
+const context=await browser.newContext({viewport:{width:1600,height:1200},deviceScaleFactor:1,locale:'en-US',timezoneId:'UTC'});
 const page=await context.newPage();
+page.on('pageerror',error=>console.log('BrowserError:',error.message));
+page.on('console',message=>{if(message.type()==='error')console.log('BrowserConsole:',message.text().slice(0,1000));});
+page.on('requestfailed',request=>console.log('RequestFailed:',request.url(),request.failure()?.errorText));
 await page.goto('http://localhost:8000');
 await page.getByRole('button',{name:'Convert value'}).click();
 await page.getByText('25 → 77 F',{exact:true}).waitFor();
-await page.screenshot({path:'evidence/application.png',fullPage:true});
+await page.locator('main').screenshot({path:'evidence/application.png'});
 const login=await context.request.post('http://localhost:3000/login',{data:{user:'admin',password:process.env.GRAFANA_ADMIN_PASSWORD}});
 if(!login.ok())throw new Error('Grafana login failed: '+login.status());
 for(const [uid,name] of [['converter','metrics'],['converter-logs','logs']]){
@@ -15,7 +18,7 @@ for(const [uid,name] of [['converter','metrics'],['converter-logs','logs']]){
  const dashboard=await response.json();
  if(!response.ok()) throw new Error('Dashboard API failed: '+response.status());
  const url=new URL(dashboard.meta.url,'http://localhost:3000');
- url.searchParams.set('orgId','1');url.searchParams.set('from','now-5m');url.searchParams.set('to','now');url.searchParams.set('kiosk','');
+ url.searchParams.set('orgId','1');url.searchParams.set('from','now-5m');url.searchParams.set('to','now');// Keep the dashboard title and student identity visible.
  console.log('Opening dashboard',url.toString());
  await page.goto(url.toString());
  try {

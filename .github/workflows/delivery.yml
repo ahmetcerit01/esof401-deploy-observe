@@ -54,7 +54,11 @@ jobs:
           echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}"
           docker tag esof401-converter:ci "$IMAGE"
-          docker push "$IMAGE"
+          for attempt in 1 2 3; do
+            docker push "$IMAGE" && break
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep 5
+          done
           echo "Published $IMAGE" >> "$GITHUB_STEP_SUMMARY"
   deploy-observe:
     needs: package
