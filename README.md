@@ -78,7 +78,7 @@ curl 'http://localhost:8000/api/convert?value=25&simulate_error=1'
 
 [Workflow runs](https://github.com/ahmetcerit01/esof401-deploy-observe/actions/workflows/delivery.yml)
 
-`.github/workflows/delivery.yml` has dependent jobs **build → test → package → deploy-observe**. Build checks Python syntax; test runs pytest; package builds an image, saves it as an artifact and pushes a commit-tagged image to `ghcr.io/ahmetcerit01/esof401-deploy-observe:<commit SHA>` for pushes and manual runs. Pull requests do not push to the registry. The runner OS is pinned to Ubuntu 24.04 to keep browser dependency installation reproducible. The deployment job loads the exact packaged image and starts all six services with Compose, validates Prometheus configuration, generates traffic, asserts live observations and captures real screenshots. `deployment-evidence` and JUnit artifacts can be downloaded from the run. Evidence artifacts expire after 30 days; a selected verified run is retained under `docs/evidence/`.
+`.github/workflows/delivery.yml` has dependent jobs **build → test → package → deploy-observe**. Build checks Python syntax; test runs pytest; package builds an image, saves it as an artifact and pushes a commit-tagged image to `ghcr.io/ahmetcerit01/esof401-deploy-observe:<commit SHA>` for pushes and manual runs. Pull requests do not push to the registry. The runner OS is pinned to Ubuntu 24.04 to keep browser dependency installation reproducible. The deployment job loads the exact packaged image and starts all five services with Compose, validates Prometheus configuration, generates traffic, asserts live observations and captures real screenshots. `deployment-evidence` and JUnit artifacts can be downloaded from the run. Evidence artifacts expire after 30 days; a selected verified run is retained under `docs/evidence/`.
 
 **Deployment scope:** the GitHub-hosted runner is a temporary integration deployment, automatically stopped at the end. It is not a permanent public web service. The local Compose deployment persists until stopped. The assignment does not require an always-on public application URL. Registry packages can have separate access settings; the public source repository and the local Docker build do not depend on anonymous registry access.
 
@@ -121,7 +121,7 @@ flowchart LR
 | File | Important behavior |
 | --- | --- |
 | `Dockerfile` | Fixed Python base tag, production dependencies, non-root UID, HTTP health check, single Gunicorn worker |
-| `docker-compose.yml` | Six services, loopback ports, named storage, health dependency, required password |
+| `docker-compose.yml` | Five services, loopback ports, named storage, health dependency, required password |
 | `.github/workflows/delivery.yml` | Dependent gates, package transfer, short-lived token for GHCR, real temporary deployment, evidence and cleanup |
 | `monitoring/prometheus.yml` | 5-second scrape, service DNS, identity labels, alert-rule file |
 | `monitoring/alerts.yml` | DOWN after 30s; recent 5xx detected after a 10s hold |

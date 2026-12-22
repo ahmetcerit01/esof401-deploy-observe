@@ -11,8 +11,22 @@ await page.screenshot({path:'evidence/application.png',fullPage:true});
 const login=await context.request.post('http://localhost:3000/login',{data:{user:'admin',password:process.env.GRAFANA_ADMIN_PASSWORD}});
 if(!login.ok())throw new Error('Grafana login failed: '+login.status());
 for(const [uid,name] of [['converter','metrics'],['converter-logs','logs']]){
- await page.goto('http://localhost:3000/d/'+uid+'?orgId=1&from=now-5m&to=now&kiosk');
- await page.getByText(uid==='converter'?'Completed requests by HTTP status':'All application logs',{exact:false}).first().waitFor({timeout:60000});
+ const response=await context.request.get('http://localhost:3000/api/dashboards/uid/'+uid);
+ const dashboard=await response.json();
+ if(!response.ok()) throw new Error('Dashboard API failed: '+response.status());
+ const url=new URL(dashboard.meta.url,'http://localhost:3000');
+ url.searchParams.set('orgId','1');url.searchParams.set('from','now-5m');url.searchParams.set('to','now');url.searchParams.set('kiosk','');
+ console.log('Opening dashboard',url.toString());
+ await page.goto(url.toString());
+ try {
+  await page.getByText(uid==='converter'?'Completed requests by HTTP status':'All application logs',{exact:false}).first().waitFor({timeout:45000});
+ } catch(error) {
+  await page.screenshot({path:'evidence/failure-'+uid+'.png',fullPage:true});
+  fs.writeFileSync('evidence/failure-'+uid+'.txt',await page.locator('body').innerText());
+  console.log('Dashboard page URL',page.url());
+  console.log((await page.locator('body').innerText()).slice(0,6000));
+  throw error;
+ }
  await page.waitForTimeout(12000);
  await page.screenshot({path:'evidence/'+name+'.png',fullPage:true});
 }
