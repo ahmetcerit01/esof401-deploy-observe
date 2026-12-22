@@ -1,0 +1,64 @@
+name: esof401
+services:
+  app:
+    image: ${APP_IMAGE:-esof401-converter:local}
+    build: .
+    environment:
+      STUDENT_NAME: ${STUDENT_NAME:-Ahmet Cerit}
+      STUDENT_ID: ${STUDENT_ID:-20222022434}
+      LOG_FILE: /data/app.jsonl
+      ENABLE_DEMO_ERRORS: "true"
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["app-logs:/data"]
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=7d"]
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      app: {condition: service_healthy}
+    restart: unless-stopped
+  loki:
+    image: grafana/loki:3.5.5
+    command: ["-config.file=/etc/loki/config.yml"]
+    ports: ["127.0.0.1:3100:3100"]
+    volumes:
+      - ./logging/loki.yml:/etc/loki/config.yml:ro
+      - loki-data:/loki
+    restart: unless-stopped
+  alloy:
+    image: grafana/alloy:v1.10.2
+    user: "0:0"
+    command: ["run", "--storage.path=/var/lib/alloy", "/etc/alloy/config.alloy"]
+    volumes:
+      - ./logging/config.alloy:/etc/alloy/config.alloy:ro
+      - app-logs:/logs:ro
+      - alloy-data:/var/lib/alloy
+    depends_on:
+      app: {condition: service_healthy}
+      loki: {condition: service_started}
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:12.1.1
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on: [prometheus, loki]
+    restart: unless-stopped
+volumes:
+  app-logs:
+  prometheus-data:
+  loki-data:
+  alloy-data:
+  grafana-data:

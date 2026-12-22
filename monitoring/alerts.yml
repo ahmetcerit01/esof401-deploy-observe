@@ -1,0 +1,15 @@
+groups:
+  - name: converter
+    rules:
+      - alert: ConverterDown
+        expr: up{job="converter"} == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "Ahmet Cerit converter is unavailable"
+      - alert: ConverterErrorsDetected
+        expr: sum(increase(http_requests_total{job="converter",status=~"5.."}[1m])) > 0
+        for: 10s
+        labels: {severity: warning}
+        annotations:
+          summary: "Ahmet Cerit converter returned a server error in the last minute"

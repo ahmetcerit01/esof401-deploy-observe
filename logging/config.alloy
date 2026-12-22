@@ -1,0 +1,22 @@
+local.file_match "app" {
+  path_targets = [{"__path__" = "/logs/app.jsonl", "job" = "converter"}]
+  sync_period = "2s"
+}
+loki.source.file "app" {
+  targets    = local.file_match.app.targets
+  forward_to = [loki.process.app.receiver]
+}
+loki.process "app" {
+  stage.json {
+    expressions = {level = "level", student_id = "student_id"}
+  }
+  stage.labels {
+    values = {level = "", student_id = ""}
+  }
+  forward_to = [loki.write.local.receiver]
+}
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

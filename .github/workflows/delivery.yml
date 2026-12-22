@@ -1,0 +1,105 @@
+name: Build Test Package Deploy Observe
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['report/**', 'docs/**', '*.docx', '*.pdf']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: delivery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Build application (syntax validation)
+        run: python -m compileall -q app.py tests
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements-dev.txt
+      - name: Automated behavior tests
+        run: python -m pytest -q --junitxml=test-results.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: unit-test-results, path: test-results.xml}
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package container image
+        run: docker build -t esof401-converter:ci .
+      - name: Export exact tested image
+        run: docker save esof401-converter:ci | gzip > image.tar.gz
+      - uses: actions/upload-artifact@v4
+        with: {name: container-image, path: image.tar.gz, retention-days: 3}
+      - name: Push commit-tagged image to GitHub Container Registry
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}"
+          docker tag esof401-converter:ci "$IMAGE"
+          docker push "$IMAGE"
+          echo "Published $IMAGE" >> "$GITHUB_STEP_SUMMARY"
+  deploy-observe:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      APP_IMAGE: esof401-converter:ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/download-artifact@v4
+        with: {name: container-image}
+      - name: Load packaged image and configure temporary credentials
+        run: |
+          gunzip -c image.tar.gz | docker load
+          PASSWORD=$(openssl rand -hex 24)
+          echo "::add-mask::$PASSWORD"
+          echo "GRAFANA_ADMIN_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
+      - name: Deploy full stack automatically
+        run: docker compose up -d --no-build --wait --wait-timeout 180
+      - name: Validate monitoring configuration
+        run: docker compose exec -T prometheus promtool check config /etc/prometheus/prometheus.yml
+      - name: Generate traffic and verify metrics, firing alert and centralized logs
+        run: |
+          pip install requests==2.32.5
+          python scripts/verify_stack.py
+      - name: Capture real application and tool screenshots
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node scripts/capture.mjs
+      - name: Save operational evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          docker compose ps --format json > evidence/containers.json
+          docker compose logs --no-color > evidence/compose.log
+          echo '## Ahmet Cerit - 20222022434' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Build -> test -> package -> deploy -> observe. Deployment is temporary on this runner; evidence is in the artifact.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: deployment-evidence, path: evidence, retention-days: 30}
+      - name: Stop temporary CI deployment
+        if: always()
+        run: docker compose down -v

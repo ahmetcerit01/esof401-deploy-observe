@@ -1,0 +1,9 @@
+.git
+.venv
+.env
+evidence
+__pycache__
+.pytest_cache
+tests
+output
+*.tar.gz
