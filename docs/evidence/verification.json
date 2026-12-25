@@ -1,0 +1,509 @@
+{
+  "verified_at": "2026-12-22T17:04:57.506797+00:00",
+  "student": "Ahmet Cerit",
+  "student_id": "20222022434",
+  "traffic_counts": {
+    "200": 30,
+    "400": 6,
+    "503": 4
+  },
+  "prometheus_up": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "up",
+            "instance": "app:8000",
+            "job": "converter",
+            "student": "Ahmet_Cerit",
+            "student_id": "20222022434"
+          },
+          "value": [
+            1797959097.474,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  "request_counters": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "status": "200"
+          },
+          "value": [
+            1797959097.477,
+            "29"
+          ]
+        },
+        {
+          "metric": {
+            "status": "400"
+          },
+          "value": [
+            1797959097.477,
+            "7"
+          ]
+        },
+        {
+          "metric": {
+            "status": "503"
+          },
+          "value": [
+            1797959097.477,
+            "5"
+          ]
+        }
+      ]
+    }
+  },
+  "p95_latency": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1797959097.479,
+            "0.41918283491549424"
+          ]
+        }
+      ]
+    }
+  },
+  "server_errors": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1797959097.481,
+            "5"
+          ]
+        }
+      ]
+    }
+  },
+  "firing_alert": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "ALERTS",
+            "alertname": "ConverterErrorsDetected",
+            "alertstate": "firing",
+            "severity": "warning"
+          },
+          "value": [
+            1797959097.483,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  "loki_error_search": {
+    "status": "success",
+    "data": {
+      "resultType": "streams",
+      "result": [
+        {
+          "stream": {
+            "detected_level": "ERROR",
+            "filename": "/logs/app.jsonl",
+            "job": "converter",
+            "level": "ERROR",
+            "service_name": "converter",
+            "student_id": "20222022434"
+          },
+          "values": [
+            [
+              "1797959094648912622",
+              "{\"timestamp\": \"2026-12-22T17:04:54\", \"level\": \"ERROR\", \"service\": \"converter\", \"student\": \"Ahmet Cerit\", \"student_id\": \"20222022434\", \"message\": \"request_completed\", \"request_id\": \"73392338a5984fa9834a0f42a5856eb8\", \"route\": \"/api/convert\", \"method\": \"GET\", \"status\": 503, \"duration_ms\": 10.25}"
+            ],
+            [
+              "1797959088134776536",
+              "{\"timestamp\": \"2026-12-22T17:04:47\", \"level\": \"ERROR\", \"service\": \"converter\", \"student\": \"Ahmet Cerit\", \"student_id\": \"20222022434\", \"message\": \"request_completed\", \"request_id\": \"cc5a1ffd60474a33be6b748c924c8a15\", \"route\": \"/api/convert\", \"method\": \"GET\", \"status\": 503, \"duration_ms\": 10.31}"
+            ],
+            [
+              "1797959080868727218",
+              "{\"timestamp\": \"2026-12-22T17:04:40\", \"level\": \"ERROR\", \"service\": \"converter\", \"student\": \"Ahmet Cerit\", \"student_id\": \"20222022434\", \"message\": \"request_completed\", \"request_id\": \"f3606684a1b045e8907bb211cb22f34f\", \"route\": \"/api/convert\", \"method\": \"GET\", \"status\": 503, \"duration_ms\": 10.27}"
+            ],
+            [
+              "1797959073848550431",
+              "{\"timestamp\": \"2026-12-22T17:04:33\", \"level\": \"ERROR\", \"service\": \"converter\", \"student\": \"Ahmet Cerit\", \"student_id\": \"20222022434\", \"message\": \"request_completed\", \"request_id\": \"ea18ccf5379a4792aa26f4e92776da34\", \"route\": \"/api/convert\", \"method\": \"GET\", \"status\": 503, \"duration_ms\": 10.26}"
+            ],
+            [
+              "1797959061066674840",
+              "{\"timestamp\": \"2026-12-22T17:04:20\", \"level\": \"ERROR\", \"service\": \"converter\", \"student\": \"Ahmet Cerit\", \"student_id\": \"20222022434\", \"message\": \"request_completed\", \"request_id\": \"1e4097110c6a4541b5bd77d849b66eaf\", \"route\": \"/api/convert\", \"method\": \"GET\", \"status\": 503, \"duration_ms\": 0.19}"
+            ]
+          ]
+        }
+      ],
+      "stats": {
+        "summary": {
+          "bytesProcessedPerSecond": 147140,
+          "linesProcessedPerSecond": 487,
+          "totalBytesProcessed": 1509,
+          "totalLinesProcessed": 5,
+          "execTime": 0.010255,
+          "queueTime": 0.000622,
+          "subqueries": 0,
+          "totalEntriesReturned": 5,
+          "splits": 2,
+          "shards": 2,
+          "totalPostFilterLines": 5,
+          "totalStructuredMetadataBytesProcessed": 40
+        },
+        "querier": {
+          "store": {
+            "totalChunksRef": 0,
+            "totalChunksDownloaded": 0,
+            "chunksDownloadTime": 0,
+            "queryReferencedStructuredMetadata": false,
+            "chunk": {
+              "headChunkBytes": 0,
+              "headChunkLines": 0,
+              "decompressedBytes": 0,
+              "decompressedLines": 0,
+              "compressedBytes": 0,
+              "totalDuplicates": 0,
+              "postFilterLines": 0,
+              "headChunkStructuredMetadataBytes": 0,
+              "decompressedStructuredMetadataBytes": 0
+            },
+            "chunkRefsFetchTime": 0,
+            "congestionControlLatency": 0,
+            "pipelineWrapperFilteredLines": 0
+          }
+        },
+        "ingester": {
+          "totalReached": 2,
+          "totalChunksMatched": 1,
+          "totalBatches": 3,
+          "totalLinesSent": 5,
+          "store": {
+            "totalChunksRef": 0,
+            "totalChunksDownloaded": 0,
+            "chunksDownloadTime": 0,
+            "queryReferencedStructuredMetadata": false,
+            "chunk": {
+              "headChunkBytes": 1509,
+              "headChunkLines": 5,
+              "decompressedBytes": 0,
+              "decompressedLines": 0,
+              "compressedBytes": 0,
+              "totalDuplicates": 0,
+              "postFilterLines": 5,
+              "headChunkStructuredMetadataBytes": 40,
+              "decompressedStructuredMetadataBytes": 0
+            },
+            "chunkRefsFetchTime": 243870,
+            "congestionControlLatency": 0,
+            "pipelineWrapperFilteredLines": 0
+          }
+        },
+        "cache": {
+          "chunk": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          },
+          "index": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          },
+          "result": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          },
+          "statsResult": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          },
+          "volumeResult": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          },
+          "seriesResult": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          },
+          "labelResult": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          },
+          "instantMetricResult": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          }
+        },
+        "index": {
+          "totalChunks": 0,
+          "postFilterChunks": 0,
+          "shardsDuration": 0,
+          "usedBloomFilters": false
+        }
+      }
+    }
+  },
+  "loki_warning_search": {
+    "status": "success",
+    "data": {
+      "resultType": "streams",
+      "result": [
+        {
+          "stream": {
+            "detected_level": "WARNING",
+            "filename": "/logs/app.jsonl",
+            "job": "converter",
+            "level": "WARNING",
+            "service_name": "converter",
+            "student_id": "20222022434"
+          },
+          "values": [
+            [
+              "1797959094147923536",
+              "{\"timestamp\": \"2026-12-22T17:04:53\", \"level\": \"WARNING\", \"service\": \"converter\", \"student\": \"Ahmet Cerit\", \"student_id\": \"20222022434\", \"message\": \"request_completed\", \"request_id\": \"ab14ce7d40624f839ac2d2c8119451b3\", \"route\": \"/api/convert\", \"method\": \"GET\", \"status\": 400, \"duration_ms\": 0.18}"
+            ],
+            [
+              "1797959088636001207",
+              "{\"timestamp\": \"2026-12-22T17:04:48\", \"level\": \"WARNING\", \"service\": \"converter\", \"student\": \"Ahmet Cerit\", \"student_id\": \"20222022434\", \"message\": \"request_completed\", \"request_id\": \"423163b07c3c4291a40358e85a46b631\", \"route\": \"/api/convert\", \"method\": \"GET\", \"status\": 400, \"duration_ms\": 0.14}"
+            ],
+            [
+              "1797959083374751235",
+              "{\"timestamp\": \"2026-12-22T17:04:43\", \"level\": \"WARNING\", \"service\": \"converter\", \"student\": \"Ahmet Cerit\", \"student_id\": \"20222022434\", \"message\": \"request_completed\", \"request_id\": \"30d9c840e58041f4986e1881aeffa928\", \"route\": \"/api/convert\", \"method\": \"GET\", \"status\": 400, \"duration_ms\": 0.14}"
+            ],
+            [
+              "1797959077609927267",
+              "{\"timestamp\": \"2026-12-22T17:04:37\", \"level\": \"WARNING\", \"service\": \"converter\", \"student\": \"Ahmet Cerit\", \"student_id\": \"20222022434\", \"message\": \"request_completed\", \"request_id\": \"d1feef0a8050403db22a85ff2c2fec40\", \"route\": \"/api/convert\", \"method\": \"GET\", \"status\": 400, \"duration_ms\": 0.14}"
+            ],
+            [
+              "1797959072345179389",
+              "{\"timestamp\": \"2026-12-22T17:04:32\", \"level\": \"WARNING\", \"service\": \"converter\", \"student\": \"Ahmet Cerit\", \"student_id\": \"20222022434\", \"message\": \"request_completed\", \"request_id\": \"e1bb217f6d9d4f1c960dceea8cc80b03\", \"route\": \"/api/convert\", \"method\": \"GET\", \"status\": 400, \"duration_ms\": 0.13}"
+            ],
+            [
+              "1797959067081942880",
+              "{\"timestamp\": \"2026-12-22T17:04:26\", \"level\": \"WARNING\", \"service\": \"converter\", \"student\": \"Ahmet Cerit\", \"student_id\": \"20222022434\", \"message\": \"request_completed\", \"request_id\": \"e76376fab58b43ffb27495b0bdbd33cc\", \"route\": \"/api/convert\", \"method\": \"GET\", \"status\": 400, \"duration_ms\": 0.14}"
+            ],
+            [
+              "1797959061066656601",
+              "{\"timestamp\": \"2026-12-22T17:04:20\", \"level\": \"WARNING\", \"service\": \"converter\", \"student\": \"Ahmet Cerit\", \"student_id\": \"20222022434\", \"message\": \"request_completed\", \"request_id\": \"b2f12a90bd814136a94e22bea3b9330f\", \"route\": \"/api/convert\", \"method\": \"GET\", \"status\": 400, \"duration_ms\": 0.16}"
+            ]
+          ]
+        }
+      ],
+      "stats": {
+        "summary": {
+          "bytesProcessedPerSecond": 382625,
+          "linesProcessedPerSecond": 1262,
+          "totalBytesProcessed": 2121,
+          "totalLinesProcessed": 7,
+          "execTime": 0.005543,
+          "queueTime": 0.0006,
+          "subqueries": 0,
+          "totalEntriesReturned": 7,
+          "splits": 2,
+          "shards": 2,
+          "totalPostFilterLines": 7,
+          "totalStructuredMetadataBytesProcessed": 56
+        },
+        "querier": {
+          "store": {
+            "totalChunksRef": 0,
+            "totalChunksDownloaded": 0,
+            "chunksDownloadTime": 0,
+            "queryReferencedStructuredMetadata": false,
+            "chunk": {
+              "headChunkBytes": 0,
+              "headChunkLines": 0,
+              "decompressedBytes": 0,
+              "decompressedLines": 0,
+              "compressedBytes": 0,
+              "totalDuplicates": 0,
+              "postFilterLines": 0,
+              "headChunkStructuredMetadataBytes": 0,
+              "decompressedStructuredMetadataBytes": 0
+            },
+            "chunkRefsFetchTime": 0,
+            "congestionControlLatency": 0,
+            "pipelineWrapperFilteredLines": 0
+          }
+        },
+        "ingester": {
+          "totalReached": 2,
+          "totalChunksMatched": 1,
+          "totalBatches": 3,
+          "totalLinesSent": 7,
+          "store": {
+            "totalChunksRef": 0,
+            "totalChunksDownloaded": 0,
+            "chunksDownloadTime": 0,
+            "queryReferencedStructuredMetadata": false,
+            "chunk": {
+              "headChunkBytes": 2121,
+              "headChunkLines": 7,
+              "decompressedBytes": 0,
+              "decompressedLines": 0,
+              "compressedBytes": 0,
+              "totalDuplicates": 0,
+              "postFilterLines": 7,
+              "headChunkStructuredMetadataBytes": 56,
+              "decompressedStructuredMetadataBytes": 0
+            },
+            "chunkRefsFetchTime": 191478,
+            "congestionControlLatency": 0,
+            "pipelineWrapperFilteredLines": 0
+          }
+        },
+        "cache": {
+          "chunk": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          },
+          "index": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          },
+          "result": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          },
+          "statsResult": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          },
+          "volumeResult": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          },
+          "seriesResult": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          },
+          "labelResult": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          },
+          "instantMetricResult": {
+            "entriesFound": 0,
+            "entriesRequested": 0,
+            "entriesStored": 0,
+            "bytesReceived": 0,
+            "bytesSent": 0,
+            "requests": 0,
+            "downloadTime": 0,
+            "queryLengthServed": 0
+          }
+        },
+        "index": {
+          "totalChunks": 0,
+          "postFilterChunks": 0,
+          "shardsDuration": 0,
+          "usedBloomFilters": false
+        }
+      }
+    }
+  },
+  "deployment_scope": "Docker Compose deployment; CI runner deployment is temporary, local deployment persists until stopped."
+}
