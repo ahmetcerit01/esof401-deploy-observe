@@ -4,6 +4,10 @@
 
 A four-endpoint Flask application with real build, test, package, automatic Docker Compose deployment and observable traffic. Required tools cover three phases: **Docker** (packaging), **GitHub Actions** (deployment), **Prometheus + Grafana** (monitoring; counted together). **Grafana Loki**, with Alloy as its collector, covers the optional fourth phase (logging).
 
+## Submission and verified result
+
+The completed Word report is in `report/Ahmet_Cerit_20222022434_ESOF401_Final.docx`. [Verified successful run](https://github.com/ahmetcerit01/esof401-deploy-observe/actions/runs/51117359652), [retained evidence](docs/EVIDENCE.md), and [Turkish explanation notes](docs/EXPLANATION_TR.md) are included.
+
 ## Start the complete system
 
 Prerequisites: Git, Docker Engine/Desktop with Docker Compose v2+; about 4 GB available RAM. On Apple Silicon macOS, Colima with Docker CLI is also supported (`colima start --cpu 2 --memory 4`). First container downloads need internet access.
@@ -26,8 +30,8 @@ docker compose up -d --build --wait --wait-timeout 180
 - Raw metrics: http://localhost:8000/metrics
 - Prometheus targets: http://localhost:9090/targets
 - Grafana: http://localhost:3000 (user `admin`; password is `GRAFANA_ADMIN_PASSWORD` in your local `.env`).
-- Metrics dashboard: http://localhost:3000/d/converter
-- Log search and ERROR filter: http://localhost:3000/d/converter-logs
+- Metrics dashboard: http://localhost:3000/d/converter/ahmet-cerit-20222022434-converter-metrics
+- Log search and ERROR filter: http://localhost:3000/d/converter-logs/1b438e8
 
 All published ports bind to loopback. Prometheus, Loki and Alloy use Compose service DNS internally. Data sources and dashboards are provisioned automatically; no manual import is needed. A local password is required; `.env` is ignored by Git. Named volumes persist logs, time series, dashboards and collector positions. If changing the password on an existing Grafana volume, use `docker compose exec grafana grafana cli admin reset-admin-password NEW_PASSWORD` (avoid leaving real passwords in shell history); editing `.env` alone does not reset an existing account.
 
@@ -44,7 +48,7 @@ set +a
 .venv/bin/python scripts/verify_stack.py
 ```
 
-The verification script warms up metrics, sends **40 requests** (30 successes, 6 validation errors, 4 controlled server errors), and asserts Prometheus target UP, request counters, positive p95 latency, a firing error alert and Loki ERROR/WARNING records containing the student ID. Raw evidence is written to `evidence/verification.json`. Health checks add separate `/health` counters. On a fresh deployment, warm-up also adds one request of each status, so converter totals are 31/7/5. Repeating the script increases cumulative counters.
+The verification script warms up metrics, sends **40 requests** (30 successes, 6 validation errors, 4 controlled server errors), and asserts Prometheus target UP, request counters, positive p95 latency, a firing error alert and Loki ERROR/WARNING records containing the student ID. Raw evidence is written to `evidence/verification.json`. Health checks add separate `/health` counters. On a fresh deployment, warm-up also adds one request of each status, so converter totals are 31/7/5. Repeating the script increases cumulative counters. The verification JSON reads the latest completed Prometheus scrape, so it may lag the app by up to one five-second interval; the retained run recorded 29/7/5 before a later dashboard refresh showed 31/7/5.
 
 Optional screenshots (Node.js 22+):
 
@@ -155,4 +159,5 @@ AI assistance (OpenAI Codex) was used to generate the application, configuration
 - [GitHub Actions: publishing Docker images](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images)
 - [Prometheus histograms](https://prometheus.io/docs/practices/histograms/)
 - [Grafana provisioning](https://grafana.com/docs/grafana/latest/administration/provisioning/)
+- [Playwright/Grafana locale troubleshooting](https://rayed.com/posts/2025/07/grafana_playwright/)
 - [Alloy file log collection](https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.file/)

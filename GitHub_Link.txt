@@ -1,0 +1,17 @@
+Ahmet Cerit - 20222022434 - Software Engineering
+ESOF401 Final Assignment
+
+Public GitHub repository:
+https://github.com/ahmetcerit01/esof401-deploy-observe
+
+Verified successful workflow:
+https://github.com/ahmetcerit01/esof401-deploy-observe/actions/runs/51117359652
+
+Word report: report/Ahmet_Cerit_20222022434_ESOF401_Final.docx
+Run instructions: README.md
+Evidence: docs/EVIDENCE.md and docs/evidence/
+Turkish explanation notes: docs/EXPLANATION_TR.md
+
+Submission: Compress the complete Ahmet_Cerit_20222022434_esof401 folder into one ZIP and upload that ZIP in one submission.
+The CI deployment is temporary; local execution requires Docker and adequate free disk space.
+AI assistance is disclosed in the report and README.
